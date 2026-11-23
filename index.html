@@ -373,7 +373,7 @@ td.best { font-weight: 700; color: var(--ink); }
   <p class="kicker"><span class="n">02</span>Sim to real</p>
   <h2>From a Blender proxy to real footage.</h2>
   <div class="prose">
-    <p>The proxy video fixes geometry, camera and timing, and Seedance 2.5 edits it into the final video, taking its look from the photo. An edit keeps the proxy's shapes, so objects with large global motion are drawn as plain coloured boxes, and the video model generates the real animal and its gait along the box's path.</p>
+    <p>The proxy video fixes geometry, camera and timing, and Seedance 2.5 edits it into the final video, taking its look from the first frame. An edit keeps the proxy's shapes, so objects with large global motion are drawn as plain coloured boxes, and the video model generates the real animal and its gait along the box's path.</p>
   </div>
   <figure>
     <div class="player wipe" id="wipe" style="--pos:50%">
@@ -382,11 +382,11 @@ td.best { font-weight: 700; color: var(--ink); }
         <video id="wipe-proxy" class="w-proxy" src="static/video/wipe_proxy.mp4" poster="static/img/wipe_proxy.jpg" muted playsinline loop preload="metadata" aria-label="Box proxy video"></video>
         <div class="w-line"></div>
         <button type="button" class="w-handle" id="wipe-handle" role="slider" aria-label="Divider between proxy and final video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5 M10.5 4.5 14 8l-3.5 3.5"/></svg></button>
-        <span class="w-tag l">Proxy (Blender)</span><span class="w-tag r">Final (Seedance 2.5)</span>
+        <span class="w-tag l">Box proxy (Blender)</span><span class="w-tag r">Final (Seedance 2.5)</span>
       </div>
       <div class="ctrl"><button type="button" class="btn" data-toggle="wipe-final" aria-label="Pause"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5z M9.1 3h2.4v10H9.1z"/></svg></button><span class="prog" data-for="wipe-final" aria-hidden="true"><i></i></span><span class="tc" id="wipe-tc">0.0 / 16.3 s</span></div>
     </div>
-    <figcaption><b>Drag the divider.</b> GloMo-Bench's plaza, camera B: the orange box (cat) and the white box (dog) become real animals on the same paths.</figcaption>
+    <figcaption><b>Drag the divider.</b> DAVIS 2016's cow, camera C: the camera turns away and comes back; meanwhile the box walks down to the water trough, and in the final the cow is there, drinking.</figcaption>
   </figure>
 </section>
 
