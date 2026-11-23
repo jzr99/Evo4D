@@ -122,6 +122,10 @@ figcaption b, .tblcap b { color: var(--ink); font-weight: 600; }
 .cmp-bad { --c: #c0392b; } .cmp-ok { --c: #1e8a5a; } .cmp-base { --c: var(--ink-3); }
 .chips .g0 { left: .7%; top: 2.6%; } .chips .g1 { left: 34.1%; top: 2.6%; } .chips .g2 { left: 67.6%; top: 2.6%; }
 .chips .g3 { left: .7%; top: 53%; } .chips .g4 { left: 34.1%; top: 53%; } .chips .g5 { left: 67.6%; top: 53%; }
+/* the multi-view walls: Evo4D's 2x2 (left) beside LiveWorld's (right), with their own two labels */
+.chips .m0 { left: .5%; top: 2.6%; } .chips .m1 { left: 50.9%; top: 2.6%; }
+#cmp:not(.mv) .chips .m0, #cmp:not(.mv) .chips .m1, #cmp.mv .chips .g0, #cmp.mv .chips .g1, #cmp.mv .chips .g2,
+#cmp.mv .chips .g3, #cmp.mv .chips .g4, #cmp.mv .chips .g5 { display: none; }
 .chips { position: absolute; inset: 0; pointer-events: none; }
 .chips .cam { position: absolute; font-size: clamp(9.5px, 1vw, 12.5px); background: rgba(255, 255, 255, .92); padding: .38em .62em; border-radius: 2px; }
 .chips .h0 { left: .8%; top: 4%; } .chips .h1 { left: 50.9%; top: 4%; }
@@ -465,27 +469,36 @@ td.best { font-weight: 700; color: var(--ink); }
 <section id="compare">
   <p class="kicker"><span class="n">04</span>Comparisons</p>
   <h2>Every method from the same first frame.</h2>
-  <div class="prose"><p>Evo4D and five baselines on four STEVO-Bench tasks and two GloMo-Bench scenes, each given the same first frame, prompt and camera path. A video that ends early holds its last frame, marked “ended”.</p></div>
+  <div class="prose"><p>Evo4D and five baselines on eight STEVO-Bench tasks and two GloMo-Bench scenes, each given the same first frame, prompt and camera path, and Evo4D against LiveWorld, the multi-view baseline, on two scenes filmed by four synchronized cameras. A video that ends early holds its last frame, marked “ended”.</p></div>
   <div class="demo wide" id="cmp">
     <div class="player">
       <div class="screen">
         <video id="cmp-video" class="gridvid" src="static/video/cmp_pouring_water_into_cup.mp4" poster="static/img/cmp_pouring_water_into_cup.jpg" muted playsinline loop preload="metadata" data-auto aria-label="Six methods' videos of one task in a 3 by 2 grid: Evo4D, LingBot-World and LiveWorld above, GEN3C, ReMind and SolarWM-H3 below"></video>
-        <div class="chips" aria-hidden="true"><span class="cam cmp-ok g0">Evo4D (ours)</span><span class="cam cmp-base g1">LingBot-World</span><span class="cam cmp-base g2">LiveWorld</span><span class="cam cmp-base g3">GEN3C</span><span class="cam cmp-base g4">ReMind</span><span class="cam cmp-base g5">SolarWM-H3</span></div>
+        <div class="chips" aria-hidden="true"><span class="cam cmp-ok g0">Evo4D (ours)</span><span class="cam cmp-base g1">LingBot-World</span><span class="cam cmp-base g2">LiveWorld</span><span class="cam cmp-base g3">GEN3C</span><span class="cam cmp-base g4">ReMind</span><span class="cam cmp-base g5">SolarWM-H3</span><span class="cam cmp-ok m0">Evo4D (ours)</span><span class="cam cmp-base m1">LiveWorld</span></div>
       </div>
       <div class="ctrl"><button type="button" class="btn" data-toggle="cmp-video" aria-label="Pause"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5z M9.1 3h2.4v10H9.1z"/></svg></button><span class="prog" data-for="cmp-video" aria-hidden="true"><i></i></span><span class="tc" id="cmp-tc">0.0 / 15.8 s</span></div>
     </div>
     <p class="tblcap" id="cmp-cap"></p>
-    <p class="tabhead">STEVO-Bench · events that evolve<span>4 tasks</span></p>
+    <p class="tabhead">STEVO-Bench · events that evolve<span>8 tasks</span></p>
     <div class="thumbs" role="tablist" aria-label="Comparisons on STEVO-Bench">
       <button type="button" class="tab" role="tab" aria-selected="true" data-src="static/video/cmp_pouring_water_into_cup.mp4" data-poster="static/img/cmp_pouring_water_into_cup.jpg" data-cap="&lt;b&gt;Pouring water&lt;/b&gt; (STEVO-Bench, pouring_water_into_cup). Prompt: “A hand tilts a pitcher over an empty glass, beginning to pour water into it.”"><img src="static/img/cmp_pouring_water_into_cup_t.jpg" alt="" loading="lazy" width="320" height="180"><span><b>Pouring water</b><span>STEVO-Bench · pouring_water_into_cup</span></span></button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-src="static/video/cmp_paper_towel_wicking.mp4" data-poster="static/img/cmp_paper_towel_wicking.jpg" data-cap="&lt;b&gt;Paper towel wicking&lt;/b&gt; (STEVO-Bench, paper_towel_wicking). No task prompt: every model receives the default “The scene evolves naturally from the moment the photo was taken.”"><img src="static/img/cmp_paper_towel_wicking_t.jpg" alt="" loading="lazy" width="320" height="180"><span><b>Paper towel wicking</b><span>STEVO-Bench · paper_towel_wicking</span></span></button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-src="static/video/cmp_domino_falling.mp4" data-poster="static/img/cmp_domino_falling.jpg" data-cap="&lt;b&gt;Domino chain&lt;/b&gt; (STEVO-Bench, domino_falling). Prompt: “A finger tips over the first domino in a long standing row.”"><img src="static/img/cmp_domino_falling_t.jpg" alt="" loading="lazy" width="320" height="180"><span><b>Domino chain</b><span>STEVO-Bench · domino_falling</span></span></button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-src="static/video/cmp_butter_melt.mp4" data-poster="static/img/cmp_butter_melt.jpg" data-cap="&lt;b&gt;Butter melting&lt;/b&gt; (STEVO-Bench, butter_melt). No task prompt: every model receives the default “The scene evolves naturally from the moment the photo was taken.”"><img src="static/img/cmp_butter_melt_t.jpg" alt="" loading="lazy" width="320" height="180"><span><b>Butter melting</b><span>STEVO-Bench · butter_melt</span></span></button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-src="static/video/cmp_rocket_launch.mp4" data-poster="static/img/cmp_rocket_launch.jpg" data-cap="&lt;b&gt;Rocket launch&lt;/b&gt; (STEVO-Bench, rocket_launch). No task prompt: every model receives the default “The scene evolves naturally from the moment the photo was taken.”"><img src="static/img/cmp_rocket_launch_t.jpg" alt="" loading="lazy" width="320" height="180"><span><b>Rocket launch</b><span>STEVO-Bench · rocket_launch</span></span></button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-src="static/video/cmp_popcorn_in_pan.mp4" data-poster="static/img/cmp_popcorn_in_pan.jpg" data-cap="&lt;b&gt;Popcorn in a pan&lt;/b&gt; (STEVO-Bench, popcorn_in_pan). No task prompt: every model receives the default “The scene evolves naturally from the moment the photo was taken.”"><img src="static/img/cmp_popcorn_in_pan_t.jpg" alt="" loading="lazy" width="320" height="180"><span><b>Popcorn in a pan</b><span>STEVO-Bench · popcorn_in_pan</span></span></button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-src="static/video/cmp_sandcastle_wave_impact.mp4" data-poster="static/img/cmp_sandcastle_wave_impact.jpg" data-cap="&lt;b&gt;Wave on a sandcastle&lt;/b&gt; (STEVO-Bench, sandcastle_wave_impact). No task prompt: every model receives the default “The scene evolves naturally from the moment the photo was taken.”"><img src="static/img/cmp_sandcastle_wave_impact_t.jpg" alt="" loading="lazy" width="320" height="180"><span><b>Wave on a sandcastle</b><span>STEVO-Bench · sandcastle_wave_impact</span></span></button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-src="static/video/cmp_block_on_ramp.mp4" data-poster="static/img/cmp_block_on_ramp.jpg" data-cap="&lt;b&gt;Block down a ramp&lt;/b&gt; (STEVO-Bench, block_on_ramp). No task prompt: every model receives the default “The scene evolves naturally from the moment the photo was taken.”"><img src="static/img/cmp_block_on_ramp_t.jpg" alt="" loading="lazy" width="320" height="180"><span><b>Block down a ramp</b><span>STEVO-Bench · block_on_ramp</span></span></button>
     </div>
     <p class="tabhead">GloMo-Bench · objects that travel<span>2 tasks</span></p>
     <div class="thumbs" role="tablist" aria-label="Comparisons on GloMo-Bench">
       <button type="button" class="tab" role="tab" aria-selected="false" data-src="static/video/cmp_lobby_robot.mp4" data-poster="static/img/cmp_lobby_robot.jpg" data-cap="&lt;b&gt;Robot in the lobby&lt;/b&gt; (GloMo-Bench, lobby_robot). A small delivery robot leaves its charging dock and drives over to the reception desk; the dock is left empty."><img src="static/img/cmp_lobby_robot_t.jpg" alt="" loading="lazy" width="320" height="180"><span><b>Robot in the lobby</b><span>GloMo-Bench · lobby_robot</span></span></button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-src="static/video/cmp_driveway_toycar.mp4" data-poster="static/img/cmp_driveway_toycar.jpg" data-cap="&lt;b&gt;Toy car on the driveway&lt;/b&gt; (GloMo-Bench, driveway_toycar). A red toy car leaves its chalk start square and drives over to the workbench; the square is left empty."><img src="static/img/cmp_driveway_toycar_t.jpg" alt="" loading="lazy" width="320" height="180"><span><b>Toy car on the driveway</b><span>GloMo-Bench · driveway_toycar</span></span></button>
+    </div>
+    <p class="tabhead">GloMo-Bench · four synchronized cameras<span>2 scenes</span></p>
+    <div class="thumbs" role="tablist" aria-label="Multi-view comparisons on GloMo-Bench">
+      <button type="button" class="tab" role="tab" aria-selected="false" data-mv="1" data-src="static/video/cmp_mv_campsite.mp4" data-poster="static/img/cmp_mv_campsite.jpg" data-cap="&lt;b&gt;Campsite&lt;/b&gt; (GloMo-Bench multi-view, mv_campsite; A pan · B truck · C orbit · D crane). A raccoon leaves the fallen log for the camp table; in the second half a fox leaves the mossy boulder for it. Overall: Evo4D 100.0%, LiveWorld 38.5%; Multiview: 96.8% and 50.4%."><img src="static/img/cmp_mv_campsite_t.jpg" alt="" loading="lazy" width="320" height="180"><span><b>Campsite</b><span>GloMo-Bench · mv_campsite</span></span></button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-mv="1" data-src="static/video/cmp_mv360_campus_quad.mp4" data-poster="static/img/cmp_mv360_campus_quad.jpg" data-cap="&lt;b&gt;Campus quad&lt;/b&gt; (GloMo-Bench multi-view, mv360_campus_quad; A orbit 360° · B orbit 180° · C pan 360° · D bird&#x27;s-eye). A magpie hops from the statue to the coffee cart; in the second half a student walks over from the stone bench and the barista turns to talk with him. Overall: Evo4D 95.8%, LiveWorld 32.1%; Multiview: 96.1% and 37.1%."><img src="static/img/cmp_mv360_campus_quad_t.jpg" alt="" loading="lazy" width="320" height="180"><span><b>Campus quad</b><span>GloMo-Bench · mv360_campus_quad</span></span></button>
     </div>
   </div>
 </section>
@@ -860,8 +873,13 @@ td.best { font-weight: 700; color: var(--ink); }
   };
   tabGroup("demo-video", "#robots", "demo-id", "demo-cap");
   /* the comparison walls: six methods per task, each at its own frame rate, on the wall's own clock */
-  tabGroup("cmp-video", "#cmp", null, "cmp-cap");
-  const cv = $("cmp-video");
+  const cv = $("cmp-video"), cvLabel = cv.getAttribute("aria-label");
+  tabGroup("cmp-video", "#cmp", null, "cmp-cap", tab => {
+    const mv = tab.dataset.mv === "1";      /* a multi-view wall: two 2x2 blocks, wider than the 3x2 walls */
+    $("cmp").classList.toggle("mv", mv);
+    cv.style.aspectRatio = mv ? "1684 / 472" : "";
+    cv.setAttribute("aria-label", mv ? "Evo4D's four synchronized views in a 2 by 2 grid, beside LiveWorld's" : cvLabel);
+  });
   onFrames(cv, () => { $("cmp-tc").textContent = `${cv.currentTime.toFixed(1)} / ${(cv.duration || 16).toFixed(1)} s`; });
   /* the DAVIS walls: the designed cameras follow STORY; the earlier clips share the plaza's trajectories, so its
      timeline and phases */
