@@ -337,10 +337,11 @@ td.best { font-weight: 700; color: var(--ink); }
   <p>On this page</p>
   <ol>
     <li><a href="#overview"><span>01</span>Overview</a></li>
-    <li><a href="#benchmark"><span>02</span>GloMo-Bench</a></li>
-    <li><a href="#compare"><span>03</span>Comparisons</a></li>
-    <li><a href="#robots"><span>04</span>Robot episodes</a></li>
-    <li><a href="#davis"><span>05</span>DAVIS 2016</a></li>
+    <li><a href="#sim2real"><span>02</span>Sim to real</a></li>
+    <li><a href="#benchmark"><span>03</span>GloMo-Bench</a></li>
+    <li><a href="#compare"><span>04</span>Comparisons</a></li>
+    <li><a href="#robots"><span>05</span>Robot episodes</a></li>
+    <li><a href="#davis"><span>06</span>DAVIS 2016</a></li>
   </ol>
 </nav>
 
@@ -359,7 +360,7 @@ td.best { font-weight: 700; color: var(--ink); }
         <video id="hero-video" class="cmpvid" src="static/video/teaser_pour.mp4" poster="static/img/teaser_pour.jpg" muted playsinline loop preload="metadata" data-auto aria-label="STEVO-Bench's pour: LingBot-World on the left and Evo4D on the right, from the same first frame, prompt and camera path"></video>
         <div class="chips" aria-hidden="true"><span class="cam cmp-bad h0">LingBot-World</span><span class="cam cmp-ok h1">Evo4D (ours)</span></div>
       </div>
-      <div class="ctrl"><button type="button" class="btn" data-toggle="hero-video" aria-label="Pause"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5z M9.1 3h2.4v10H9.1z"/></svg></button><span class="prog" data-for="hero-video" aria-hidden="true"><i></i></span><span class="tc" id="hero-tc">0.0 / 15.8 s</span><span class="phase" id="hero-phase">the camera turns away from the pour and back</span></div>
+      <div class="ctrl"><button type="button" class="btn" data-toggle="hero-video" aria-label="Pause"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5z M9.1 3h2.4v10H9.1z"/></svg></button><span class="prog" data-for="hero-video" aria-hidden="true"><i></i></span><span class="tc" id="hero-tc">0.0 / 10.4 s</span><span class="phase" id="hero-phase">LingBot-World at 1.5× speed, in step with Evo4D</span></div>
     </div>
   </figure>
   <p class="lede">Video generators simulate only what the camera sees. Once an event leaves the view, it stops evolving. Here, water is poured into a glass while the camera pans away and back: LingBot-World restarts the pour and adds a second glass. In contrast, Evo4D keeps the world in an explicit 4D scene program that an agent writes in Blender. The program evolves whether or not a camera is looking, so the glass is full when the camera returns.</p>
@@ -368,8 +369,29 @@ td.best { font-weight: 700; color: var(--ink); }
   </figure>
 </section>
 
+<section id="sim2real">
+  <p class="kicker"><span class="n">02</span>Sim to real</p>
+  <h2>From a Blender proxy to real footage.</h2>
+  <div class="prose">
+    <p>The proxy video fixes geometry, camera and timing, and Seedance 2.5 edits it into the final video, taking its look from the photo. An edit keeps the proxy's shapes, so objects with large global motion are drawn as plain coloured boxes, and the video model generates the real animal and its gait along the box's path.</p>
+  </div>
+  <figure>
+    <div class="player wipe" id="wipe" style="--pos:50%">
+      <div class="stage">
+        <video id="wipe-final" src="static/video/wipe_final.mp4" poster="static/img/wipe_final.jpg" muted playsinline loop preload="metadata" data-auto aria-label="Final video"></video>
+        <video id="wipe-proxy" class="w-proxy" src="static/video/wipe_proxy.mp4" poster="static/img/wipe_proxy.jpg" muted playsinline loop preload="metadata" aria-label="Box proxy video"></video>
+        <div class="w-line"></div>
+        <button type="button" class="w-handle" id="wipe-handle" role="slider" aria-label="Divider between proxy and final video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5 M10.5 4.5 14 8l-3.5 3.5"/></svg></button>
+        <span class="w-tag l">Proxy (Blender)</span><span class="w-tag r">Final (Seedance 2.5)</span>
+      </div>
+      <div class="ctrl"><button type="button" class="btn" data-toggle="wipe-final" aria-label="Pause"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5z M9.1 3h2.4v10H9.1z"/></svg></button><span class="prog" data-for="wipe-final" aria-hidden="true"><i></i></span><span class="tc" id="wipe-tc">0.0 / 16.3 s</span></div>
+    </div>
+    <figcaption><b>Drag the divider.</b> GloMo-Bench's plaza, camera B: the orange box (cat) and the white box (dog) become real animals on the same paths.</figcaption>
+  </figure>
+</section>
+
 <section id="benchmark">
-  <p class="kicker"><span class="n">02</span>Benchmark</p>
+  <p class="kicker"><span class="n">03</span>Benchmark</p>
   <h2>GloMo-Bench</h2>
   <div class="prose">
     <p class="lede">GloMo-Bench tests whether a video model remembers objects that travel across the scene while the camera looks elsewhere.</p>
@@ -393,16 +415,12 @@ td.best { font-weight: 700; color: var(--ink); }
 
 
   <h3>Explore a scene</h3>
-  <div class="prose"><p>In the plaza, a cat walks from a crate to the flower stall, then a dog trots over from a bench. The top view and visibility lanes are the ground truth. Switch the wall between Evo4D's proxy and the oracle.</p></div>
+  <div class="prose"><p>In the plaza, a cat walks from a crate to the flower stall, then a dog trots over from a bench. The top view, the visibility lanes and the wall are the ground truth.</p></div>
   <div class="explorer" id="explorer">
     <div>
-      <div class="seg" role="group" aria-label="What the wall shows">
-        <button type="button" aria-pressed="true" data-src="static/video/wall_proxy.mp4" data-poster="static/img/wall_proxy.jpg" data-cap="<b>Proxy.</b> What Evo4D renders from its 4D scene program along the four trajectories, with the moving animals as boxes.">Proxy</button>
-        <button type="button" aria-pressed="false" data-src="static/video/wall_oracle.mp4" data-poster="static/img/wall_oracle.jpg" data-cap="<b>Oracle.</b> The benchmark's Blender renders of the ground-truth motion along the four trajectories.">Oracle</button>
-      </div>
       <div class="player">
         <div class="screen">
-          <video id="ex-video" class="wallvid" src="static/video/wall_proxy.mp4" poster="static/img/wall_proxy.jpg" muted playsinline loop preload="metadata" data-auto aria-label="Four synchronized views of the plaza scene"></video>
+          <video id="ex-video" class="wallvid" src="static/video/wall_oracle.mp4" poster="static/img/wall_oracle.jpg" muted playsinline loop preload="metadata" data-auto aria-label="Four synchronized views of the plaza scene"></video>
           <div class="chips" aria-hidden="true"><span class="cam cam-A q0">A · pan</span><span class="cam cam-B q1">B · truck</span><span class="cam cam-C q2">C · orbit</span><span class="cam cam-D q3">D · crane</span></div>
         </div>
         <div class="ctrl"><button type="button" class="btn" data-toggle="ex-video" aria-label="Pause"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5z M9.1 3h2.4v10H9.1z"/></svg></button><span class="tc" id="ex-tc">0.0 / 16.3 s</span><span class="phase" id="ex-phase">designed motion</span><span class="grow"></span><span>Scrub the timeline below</span></div>
@@ -423,7 +441,7 @@ td.best { font-weight: 700; color: var(--ink); }
       <div class="tl-axis"><span></span><div class="ticks" id="tl-ticks"></div></div>
       <div class="tl-note"><span><i></i>cat in view</span><span><i class="dog"></i>dog in view</span><span>per camera, ground truth · drag to scrub</span></div>
     </div>
-    <p class="tblcap ex-cap" id="ex-cap"><b>Proxy.</b> What Evo4D renders from its 4D scene program along the four trajectories, with the moving animals as boxes.</p>
+    <p class="tblcap ex-cap" id="ex-cap"><b>Oracle.</b> The benchmark's Blender renders of the ground-truth motion along the four trajectories.</p>
   </div>
 
   <h3>Sample scenes</h3>
@@ -445,7 +463,7 @@ td.best { font-weight: 700; color: var(--ink); }
 </section>
 
 <section id="compare">
-  <p class="kicker"><span class="n">03</span>Comparisons</p>
+  <p class="kicker"><span class="n">04</span>Comparisons</p>
   <h2>Every method from the same first frame.</h2>
   <div class="prose"><p>Evo4D and five baselines on four STEVO-Bench tasks and two GloMo-Bench scenes, each given the same first frame, prompt and camera path. A video that ends early holds its last frame, marked “ended”.</p></div>
   <div class="demo wide" id="cmp">
@@ -473,7 +491,7 @@ td.best { font-weight: 700; color: var(--ink); }
 </section>
 
 <section id="robots">
-  <p class="kicker"><span class="n">04</span>Beyond the benchmarks</p>
+  <p class="kicker"><span class="n">05</span>Beyond the benchmarks</p>
   <h2>Robot episodes, filmed from four cameras at once.</h2>
   <div class="prose"><p>Evo4D also films recorded robot episodes from DROID and Unitree G1 with four cameras at once, one on the robot and three around it. The scene is built from the episode's first frame, and the robot replays its recorded joint motion in simulation.</p></div>
   <div class="demo">
@@ -491,7 +509,7 @@ td.best { font-weight: 700; color: var(--ink); }
 </section>
 
 <section id="davis">
-  <p class="kicker"><span class="n">05</span>In the wild</p>
+  <p class="kicker"><span class="n">06</span>In the wild</p>
   <h2>DAVIS 2016 clips, filmed from four cameras at once.</h2>
   <div class="prose"><p>Evo4D also starts from the first frame of a real video: each DAVIS 2016 clip is carried on to 16 seconds and filmed by four cameras, designed for the clip or, for the last one, GloMo-Bench's front-facing trajectories. Where the video model copied one view into another or added an object, the clip was taken again.</p></div>
   <div class="demo wide">
@@ -609,12 +627,40 @@ td.best { font-weight: 700; color: var(--ink); }
 
   /* hero */
   const hero = $("hero-video");
-  const EVO_END = 10.375;          /* the comparison runs on its own clock; Evo4D's video ends here, its last frame holds */
   onFrames(hero, () => {
     const t = hero.currentTime;
-    $("hero-tc").textContent = `${t.toFixed(1)} / ${(hero.duration || 15.8).toFixed(1)} s`;
-    $("hero-phase").textContent = t < EVO_END ? "the camera turns away from the pour and back" : "Evo4D's video has ended; its last frame holds";
+    $("hero-tc").textContent = `${t.toFixed(1)} / ${(hero.duration || 10.4).toFixed(1)} s`;
   });
+
+  /* wipe: the final video leads, the proxy follows */
+  const wf = $("wipe-final"), wp = $("wipe-proxy"), wipe = $("wipe"), handle = $("wipe-handle");
+  const stage = wipe.querySelector(".stage");
+  const setPos = p => {
+    p = Math.max(0, Math.min(100, p));
+    wipe.style.setProperty("--pos", p + "%");
+    handle.setAttribute("aria-valuenow", String(Math.round(p)));
+  };
+  let dragging = false;
+  const fromEvent = e => { const r = stage.getBoundingClientRect(); setPos((e.clientX - r.left) / r.width * 100); };
+  stage.addEventListener("pointerdown", e => { dragging = true; stage.setPointerCapture(e.pointerId); fromEvent(e); });
+  stage.addEventListener("pointermove", e => { if (dragging) fromEvent(e); });
+  ["pointerup", "pointercancel"].forEach(t => stage.addEventListener(t, () => { dragging = false; }));
+  handle.addEventListener("keydown", e => {
+    const now = Number(handle.getAttribute("aria-valuenow"));
+    const k = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[e.key];
+    if (k) { setPos(now + k); e.preventDefault(); }
+    if (e.key === "Home") { setPos(0); e.preventDefault(); }
+    if (e.key === "End") { setPos(100); e.preventDefault(); }
+  });
+  wf.addEventListener("play", () => { wp.currentTime = wf.currentTime; wp.play().catch(() => {}); });
+  wf.addEventListener("pause", () => wp.pause());
+  wf.addEventListener("seeked", () => { wp.currentTime = wf.currentTime; });
+  onFrames(wf, f => {
+    $("wipe-tc").textContent = stamp(f);
+    if (Math.abs(wp.currentTime - wf.currentTime) > 0.09) wp.currentTime = wf.currentTime;
+  });
+
+
 
   /* explorer: top view */
   const NS = "http://www.w3.org/2000/svg";
